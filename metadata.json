@@ -1,0 +1,6 @@
+{
+  "name": "ECOBURDEN - Intelijen Ketahanan Lingkungan Semarang",
+  "description": "Platform Intelijen Ketahanan Lingkungan Berbasis Bukti untuk Kota Semarang (Environmental Resilience Intelligence for Semarang)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
