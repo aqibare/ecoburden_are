@@ -178,22 +178,22 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
   return (
     <div className="space-y-6 text-slate-800">
       {/* Top Banner Header */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+      <div className="bg-white border border-[#DFE3DC] rounded-2xl p-6 shadow-xs space-y-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E7E2] pb-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-[#2D4526] text-white shadow-xs">
+            <div className="p-2.5 rounded-xl bg-[#1E2E1A] text-white shadow-2xs">
               <Grid className="w-5 h-5 text-emerald-300" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#141716]">
                   Spatial Vulnerability Clustering (IPCC AR6 Matrix)
                 </h2>
-                <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded-full bg-[#E8EFE6] text-[#2D4526] border border-[#C5D6C1]">
+                <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded-full bg-[#EBF0E9] text-[#1E2E1A] border border-[#D0DCD0]">
                   Analisis 4 Kuadran
                 </span>
               </div>
-              <p className="text-xs text-stone-600 font-medium mt-0.5">
+              <p className="text-xs text-[#5A6258] font-medium mt-0.5">
                 Pengelompokan Spasial 67 Kelurahan Kota Semarang Berdasarkan Matriks Kerentanan IPCC AR6 (Tekanan EPI vs Kapasitas Pemulihan RCI)
               </p>
             </div>
@@ -201,10 +201,10 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
 
           <button
             onClick={onNavigateToOptimizer}
-            className="px-3.5 py-2 rounded-xl bg-[#4A6741] hover:bg-[#385131] text-white font-extrabold text-xs transition-all flex items-center space-x-2 cursor-pointer shadow-xs shrink-0 self-start sm:self-auto"
+            className="px-3.5 py-2 rounded-lg bg-[#1E2E1A] hover:bg-[#2A3F24] text-white font-bold text-xs transition-all flex items-center space-x-2 cursor-pointer shadow-2xs shrink-0 self-start sm:self-auto"
           >
             <span>Optimasi Anggaran Spasial</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 text-emerald-300" />
           </button>
         </div>
 
@@ -215,8 +215,8 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
             onClick={() => setSelectedQuadrantFilter(selectedQuadrantFilter === 'CRITICAL_ACUTE' ? 'ALL' : 'CRITICAL_ACUTE')}
             className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedQuadrantFilter === 'CRITICAL_ACUTE'
-                ? 'bg-rose-50 border-rose-400 ring-2 ring-rose-500/20 shadow-xs'
-                : 'bg-white hover:bg-stone-50 border-stone-200'
+                ? 'bg-rose-50/80 border-rose-400 ring-2 ring-rose-500/20 shadow-2xs'
+                : 'bg-white hover:bg-[#F9FAF8] border-[#DFE3DC]'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -224,14 +224,14 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
                 <AlertOctagon className="w-3.5 h-3.5 text-rose-600" />
                 <span>1. Krisis Akut</span>
               </span>
-              <span className="text-xs font-mono font-extrabold text-rose-900 bg-rose-100 px-2 py-0.5 rounded-full border border-rose-300">
+              <span className="text-xs font-mono font-bold text-rose-900 bg-rose-100/70 px-2 py-0.5 rounded-full border border-rose-300">
                 {stats.criticalCount} Kelurahan
               </span>
             </div>
             <p className="text-lg font-black text-rose-950 mt-1 font-mono">
               {stats.totalPopCritical.toLocaleString('id-ID')}
             </p>
-            <p className="text-[10px] text-stone-500 font-medium">Jiwa dalam risiko tinggi tanpa buffer memadai</p>
+            <p className="text-[10px] text-[#6E756B] font-medium">Jiwa dalam risiko tinggi tanpa buffer memadai</p>
           </button>
 
           {/* 2. Adapted Vulnerable */}
@@ -239,8 +239,8 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
             onClick={() => setSelectedQuadrantFilter(selectedQuadrantFilter === 'ADAPTED_VULNERABLE' ? 'ALL' : 'ADAPTED_VULNERABLE')}
             className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedQuadrantFilter === 'ADAPTED_VULNERABLE'
-                ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-500/20 shadow-xs'
-                : 'bg-white hover:bg-stone-50 border-stone-200'
+                ? 'bg-amber-50/80 border-amber-400 ring-2 ring-amber-500/20 shadow-2xs'
+                : 'bg-white hover:bg-[#F9FAF8] border-[#DFE3DC]'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -248,12 +248,12 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
                 <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                 <span>2. Rentan Teradaptasi</span>
               </span>
-              <span className="text-xs font-mono font-extrabold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300">
+              <span className="text-xs font-mono font-bold text-amber-900 bg-amber-100/70 px-2 py-0.5 rounded-full border border-amber-300">
                 {stats.adaptedCount} Kelurahan
               </span>
             </div>
             <p className="text-lg font-black text-amber-950 mt-1 font-mono">EPI ≥50 &amp; RCI ≥50</p>
-            <p className="text-[10px] text-stone-500 font-medium">Bahaya alam tinggi namun memiliki faskes/pompa</p>
+            <p className="text-[10px] text-[#6E756B] font-medium">Bahaya alam tinggi didukung modal pompa/KTB</p>
           </button>
 
           {/* 3. Stable Resilient */}
@@ -261,8 +261,8 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
             onClick={() => setSelectedQuadrantFilter(selectedQuadrantFilter === 'STABLE_RESILIENT' ? 'ALL' : 'STABLE_RESILIENT')}
             className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedQuadrantFilter === 'STABLE_RESILIENT'
-                ? 'bg-emerald-50 border-emerald-400 ring-2 ring-emerald-500/20 shadow-xs'
-                : 'bg-white hover:bg-stone-50 border-stone-200'
+                ? 'bg-emerald-50/80 border-emerald-400 ring-2 ring-emerald-500/20 shadow-2xs'
+                : 'bg-white hover:bg-[#F9FAF8] border-[#DFE3DC]'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -270,12 +270,12 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>3. Stabil Mandiri</span>
               </span>
-              <span className="text-xs font-mono font-extrabold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
+              <span className="text-xs font-mono font-bold text-emerald-900 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
                 {stats.stableCount} Kelurahan
               </span>
             </div>
             <p className="text-lg font-black text-emerald-950 mt-1 font-mono">EPI &lt;50 &amp; RCI ≥50</p>
-            <p className="text-[10px] text-stone-500 font-medium">Tekanan rendah dengan modal sosial KTB kuat</p>
+            <p className="text-[10px] text-[#6E756B] font-medium">Tekanan rendah dengan modal sosial KTB kuat</p>
           </button>
 
           {/* 4. Latent Risk */}
@@ -283,8 +283,8 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
             onClick={() => setSelectedQuadrantFilter(selectedQuadrantFilter === 'LATENT_RISK' ? 'ALL' : 'LATENT_RISK')}
             className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
               selectedQuadrantFilter === 'LATENT_RISK'
-                ? 'bg-indigo-50 border-indigo-400 ring-2 ring-indigo-500/20 shadow-xs'
-                : 'bg-white hover:bg-stone-50 border-stone-200'
+                ? 'bg-indigo-50/80 border-indigo-400 ring-2 ring-indigo-500/20 shadow-2xs'
+                : 'bg-white hover:bg-[#F9FAF8] border-[#DFE3DC]'
             }`}
           >
             <div className="flex items-center justify-between">
@@ -292,12 +292,12 @@ export const SpatialClusteringPanel: React.FC<SpatialClusteringPanelProps> = ({
                 <Layers className="w-3.5 h-3.5 text-indigo-600" />
                 <span>4. Bahaya Laten</span>
               </span>
-              <span className="text-xs font-mono font-extrabold text-indigo-900 bg-indigo-100 px-2 py-0.5 rounded-full border border-indigo-300">
+              <span className="text-xs font-mono font-bold text-indigo-900 bg-indigo-100/70 px-2 py-0.5 rounded-full border border-indigo-300">
                 {stats.latentCount} Kelurahan
               </span>
             </div>
             <p className="text-lg font-black text-indigo-950 mt-1 font-mono">EPI &lt;50 &amp; RCI &lt;50</p>
-            <p className="text-[10px] text-stone-500 font-medium">Bencana minim namun kapasitas faskes rentan rapuh</p>
+            <p className="text-[10px] text-[#6E756B] font-medium">Bencana minim namun kapasitas faskes rentan rapuh</p>
           </button>
         </div>
       </div>

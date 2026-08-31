@@ -48,30 +48,30 @@ export const ScientificFormulaInspector: React.FC<ScientificFormulaInspectorProp
   return (
     <div className="space-y-6 text-slate-800">
       {/* Header Banner */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 shadow-xs space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+      <div className="bg-white border border-[#DFE3DC] rounded-2xl p-6 shadow-xs space-y-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E7E2] pb-4">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-slate-900 text-white shadow-xs">
-              <Calculator className="w-5 h-5 text-amber-400" />
+            <div className="p-2.5 rounded-xl bg-[#1E2E1A] text-white shadow-2xs">
+              <Calculator className="w-5 h-5 text-emerald-300" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#141716]">
                   Scientific Transparency &amp; Formula Inspector
                 </h2>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-stone-300">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#EBF0E9] text-[#1E2E1A] border border-[#D0DCD0]">
                   IPCC AR6 &amp; AHP Framework
                 </span>
               </div>
-              <p className="text-xs text-stone-600 font-medium mt-0.5">
+              <p className="text-xs text-[#5A6258] font-medium mt-0.5">
                 Audit Trail Matematis Transparan: Formula Pembobotan Normalisasi Min-Max, Fungsi Transfer Eco-Health &amp; Model Ekonomi Sirkular
               </p>
             </div>
           </div>
 
-          <div className="text-right text-xs bg-stone-50 px-3 py-1.5 rounded-xl border border-stone-200">
-            <span className="text-stone-500 block text-[10px]">Wilayah Aktif:</span>
-            <strong className="text-slate-900 font-bold">Kel. {kelurahan.name}</strong>
+          <div className="text-right text-xs bg-[#F4F6F2] px-3 py-1.5 rounded-xl border border-[#DCE2D8]">
+            <span className="text-[#6E756B] block text-[10px]">Wilayah Aktif:</span>
+            <strong className="text-[#141716] font-bold">Kel. {kelurahan.name}</strong>
           </div>
         </div>
 
@@ -79,10 +79,10 @@ export const ScientificFormulaInspector: React.FC<ScientificFormulaInspectorProp
         <div className="flex overflow-x-auto space-x-2 pt-2 no-scrollbar">
           <button
             onClick={() => setActiveSubTab('live-trace')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'live-trace'
-                ? 'bg-[#4A6741] text-white shadow-xs'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                ? 'bg-[#1E2E1A] text-white shadow-2xs'
+                : 'bg-[#F0F2ED] text-[#525A4E] hover:bg-[#E4E8DF]'
             }`}
           >
             1. Step-by-Step Live Audit ({kelurahan.name})
@@ -90,10 +90,10 @@ export const ScientificFormulaInspector: React.FC<ScientificFormulaInspectorProp
 
           <button
             onClick={() => setActiveSubTab('ipcc-equations')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'ipcc-equations'
-                ? 'bg-[#4A6741] text-white shadow-xs'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                ? 'bg-[#1E2E1A] text-white shadow-2xs'
+                : 'bg-[#F0F2ED] text-[#525A4E] hover:bg-[#E4E8DF]'
             }`}
           >
             2. Persamaan Formal IPCC &amp; CERI
@@ -101,24 +101,24 @@ export const ScientificFormulaInspector: React.FC<ScientificFormulaInspectorProp
 
           <button
             onClick={() => setActiveSubTab('ecohealth-math')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'ecohealth-math'
-                ? 'bg-[#4A6741] text-white shadow-xs'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                ? 'bg-[#1E2E1A] text-white shadow-2xs'
+                : 'bg-[#F0F2ED] text-[#525A4E] hover:bg-[#E4E8DF]'
             }`}
           >
-            3. Model Dosis-Respon Eco-Health (ISPA)
+            3. Model Eco-Health (ISPA/DHF)
           </button>
 
           <button
             onClick={() => setActiveSubTab('circular-math')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeSubTab === 'circular-math'
-                ? 'bg-[#4A6741] text-white shadow-xs'
-                : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                ? 'bg-[#1E2E1A] text-white shadow-2xs'
+                : 'bg-[#F0F2ED] text-[#525A4E] hover:bg-[#E4E8DF]'
             }`}
           >
-            4. Persamaan Valuasi Ekonomi Sirkular
+            4. Valuasi Ekonomi Sirkular (TPA)
           </button>
         </div>
       </div>

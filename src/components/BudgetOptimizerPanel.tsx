@@ -88,31 +88,31 @@ export const BudgetOptimizerPanel: React.FC<BudgetOptimizerPanelProps> = ({
   return (
     <div className="space-y-6 text-slate-800">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-stone-900 to-[#1f301b] text-white rounded-2xl p-6 shadow-md border border-slate-800 relative overflow-hidden">
+      <div className="bg-[#1E2E1A] text-white rounded-2xl p-6 shadow-xs border border-[#2F442A] relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center space-x-2">
-              <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                <Calculator className="w-5 h-5" />
+              <div className="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <Calculator className="w-4 h-4" />
               </div>
               <span className="text-xs font-mono font-bold tracking-wider text-emerald-400 uppercase">
                 Prescriptive Decision Engine
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-              Algorithmic Policy & Budget Optimizer
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+              Algorithmic Policy &amp; Budget Optimizer
             </h2>
-            <p className="text-xs sm:text-sm text-stone-300 font-normal leading-relaxed">
-              Kalkulator optimasi preskriptif berbasis *Operations Research* &amp; *Marginal Return on Resilience*. Menghitung pembagian rupiah intervensi paling efisien per sektor untuk memaksimalisasi perolehan ketahanan wilayah.
+            <p className="text-xs sm:text-sm text-[#C4CCC0] font-normal leading-relaxed">
+              Kalkulator optimasi preskriptif berbasis <em>Operations Research</em> &amp; <em>Marginal Return on Resilience</em>. Menghitung alokasi anggaran paling efisien per sektor untuk memaksimalisasi perolehan ketahanan wilayah secara objektif.
             </p>
           </div>
 
           <div className="flex flex-wrap md:flex-col items-start md:items-end gap-2 shrink-0">
-            <div className="bg-white/10 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-white/20 text-xs">
-              <span className="text-stone-300 block text-[10px]">Wilayah Analisis:</span>
+            <div className="bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs">
+              <span className="text-[#AAB3A6] block text-[10px]">Wilayah Analisis:</span>
               <strong className="text-emerald-300 text-sm font-bold">Kel. {kelurahan.name}</strong>
             </div>
-            <span className="text-[10px] font-mono text-stone-400 bg-black/30 px-2 py-1 rounded">
+            <span className="text-[10px] font-mono text-[#AAB3A6] bg-black/20 px-2 py-1 rounded">
               Kec. {kelurahan.kecamatan}
             </span>
           </div>

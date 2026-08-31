@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Shield, Database, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Shield, Database, CheckCircle2, Calculator, Grid, Compass } from 'lucide-react';
 
 interface HeroBannerProps {
   onExploreClick: () => void;
@@ -19,82 +19,80 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   totalKelurahanCount
 }) => {
   return (
-    <div className="bg-[#EFECE6] border-b border-stone-200 text-slate-800 relative overflow-hidden py-10 px-4 sm:px-6 lg:px-8">
-      {/* Subtle Background Accent */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#4A6741]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-amber-900/5 rounded-full blur-3xl pointer-events-none" />
-
+    <div className="bg-[#F4F6F2] border-b border-[#DFE3DC] text-[#1C1F1B] relative overflow-hidden py-9 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#E8EFE6] border border-[#C5D6C1] text-[#2D4526] text-xs font-bold mb-4 shadow-2xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#4A6741]" />
-            <span>Intelijen Ketahanan Lingkungan Berbasis Bukti — Kota Semarang</span>
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#E5ECE2] border border-[#CAD6C6] text-[#1E2E1A] text-xs font-semibold mb-4">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#2D4526]" />
+            <span>Platform Intelijen Ketahanan Lingkungan Mikro — Kota Semarang</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight mb-4">
-            Seberapa tangguh Kota Semarang terhadap tekanan lingkungan?
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#141716] leading-[1.18] mb-3.5">
+            Seberapa tangguh Kota Semarang menghadapi tekanan lingkungan &amp; krisis iklim?
           </h1>
 
-          <p className="text-stone-700 text-base sm:text-lg leading-relaxed mb-8">
-            ECOBURDEN menggabungkan <strong className="text-slate-900 font-bold">tekanan lingkungan (EPI)</strong>,{' '}
-            <strong className="text-slate-900 font-bold">kapasitas pemulihan (RCI)</strong>, dan{' '}
-            <strong className="text-slate-900 font-bold">kualitas bukti data (Data Confidence)</strong> untuk mengungkap wilayah mana yang paling rentan — serta di mana ketahanan dapat ditingkatkan secara presisi.
+          <p className="text-[#4C534A] text-base sm:text-lg leading-relaxed mb-6">
+            ECOBURDEN mengintegrasikan <strong className="text-[#141716] font-semibold">Tekanan Lingkungan (EPI)</strong>,{' '}
+            <strong className="text-[#141716] font-semibold">Kapasitas Pemulihan (RCI)</strong>, dan{' '}
+            <strong className="text-[#141716] font-semibold">Integritas Bukti (Data Confidence)</strong> ke dalam 67 profil kelurahan untuk memandu alokasi kebijakan secara preskriptif dan berkeadilan.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={onExploreClick}
-              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-[#4A6741] hover:bg-[#3d5635] text-white font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center space-x-2 px-4.5 py-2.5 rounded-lg bg-[#1E2E1A] hover:bg-[#2A3F24] text-white font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-2xs"
             >
-              <span>Jelajahi Peta Semarang</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Jelajahi Peta Wilayah</span>
+              <ArrowRight className="w-4 h-4 text-emerald-300" />
             </button>
 
             {onOptimizerClick && (
               <button
                 onClick={onOptimizerClick}
-                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer border border-stone-800"
+                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg bg-white hover:bg-[#F0F4ED] text-[#1E2E1A] font-bold text-xs sm:text-sm transition-all border border-[#CCD7C8] cursor-pointer shadow-2xs"
               >
-                <span>⚡ Kalkulator Alokasi Anggaran</span>
+                <Calculator className="w-4 h-4 text-[#2D4526]" />
+                <span>Optimasi Alokasi Anggaran</span>
               </button>
             )}
 
             {onClusteringClick && (
               <button
                 onClick={onClusteringClick}
-                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-[#2D4526] font-bold text-xs sm:text-sm transition-all border border-[#C5D6C1] shadow-2xs cursor-pointer"
+                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg bg-white hover:bg-[#F0F4ED] text-[#1E2E1A] font-bold text-xs sm:text-sm transition-all border border-[#CCD7C8] cursor-pointer shadow-2xs"
               >
-                <span>🌐 Klaster Spasial IPCC</span>
+                <Grid className="w-4 h-4 text-[#2D4526]" />
+                <span>Klaster Spasial IPCC</span>
               </button>
             )}
 
             <button
               onClick={onMethodologyClick}
-              className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-slate-700 font-semibold text-xs sm:text-sm transition-all border border-stone-300 shadow-2xs cursor-pointer"
+              className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-lg bg-white hover:bg-[#F0F4ED] text-[#4C534A] hover:text-[#141716] font-semibold text-xs sm:text-sm transition-all border border-[#D5DCD2] cursor-pointer"
             >
-              <Database className="w-4 h-4 text-[#4A6741]" />
-              <span>Inspeksi Rumus &amp; Bukti</span>
+              <Compass className="w-4 h-4 text-[#737C70]" />
+              <span>Transparansi Rumus</span>
             </button>
           </div>
         </div>
 
         {/* Quick Provenance Badges */}
-        <div className="mt-8 pt-6 border-t border-stone-300/70 grid grid-cols-2 sm:grid-cols-4 gap-4 text-stone-600 text-xs">
+        <div className="mt-7 pt-5 border-t border-[#DFE3DC] grid grid-cols-2 sm:grid-cols-4 gap-4 text-[#5A6258] text-xs">
           <div className="flex items-center space-x-2">
-            <Shield className="w-4 h-4 text-[#4A6741] shrink-0" />
-            <span><strong className="text-slate-800">{verifiedSourcesCount} Instansi Resmi</strong> (SIGAB, DLH, BPBD, BMKG, Dinkes, BPS)</span>
+            <Shield className="w-4 h-4 text-[#2D4526] shrink-0" />
+            <span><strong className="text-[#141716] font-semibold">{verifiedSourcesCount} Instansi Resmi</strong> (SIGAB, DLH, BPBD, BMKG, Dinkes, BPS)</span>
           </div>
           <div className="flex items-center space-x-2">
-            <Database className="w-4 h-4 text-[#4A6741] shrink-0" />
-            <span><strong className="text-slate-800">{totalKelurahanCount} Kelurahan</strong> Pemetaan Spasial Semarang</span>
+            <Database className="w-4 h-4 text-[#2D4526] shrink-0" />
+            <span><strong className="text-[#141716] font-semibold">{totalKelurahanCount} Kelurahan</strong> Terpetakan Spasial</span>
           </div>
           <div className="flex items-center space-x-2">
-            <CheckCircle2 className="w-4 h-4 text-[#4A6741] shrink-0" />
-            <span><strong className="text-slate-800">Prinsip Kejujuran Bukti:</strong> DATA GAP Ditampilkan Terbuka</span>
+            <CheckCircle2 className="w-4 h-4 text-[#2D4526] shrink-0" />
+            <span><strong className="text-[#141716] font-semibold">Kejujuran Bukti:</strong> Data Gap Tercatat Terbuka</span>
           </div>
           <div className="flex items-center space-x-2">
-            <Shield className="w-4 h-4 text-[#4A6741] shrink-0" />
-            <span><strong className="text-slate-800">Model Deterministik:</strong> Tidak Menggunakan Angka Fiktif</span>
+            <Shield className="w-4 h-4 text-[#2D4526] shrink-0" />
+            <span><strong className="text-[#141716] font-semibold">Model Deterministik:</strong> Audit Matematis Terbuka</span>
           </div>
         </div>
       </div>
