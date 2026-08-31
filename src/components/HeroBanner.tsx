@@ -4,6 +4,8 @@ import { ArrowRight, Shield, Database, CheckCircle2 } from 'lucide-react';
 interface HeroBannerProps {
   onExploreClick: () => void;
   onMethodologyClick: () => void;
+  onOptimizerClick?: () => void;
+  onClusteringClick?: () => void;
   verifiedSourcesCount: number;
   totalKelurahanCount: number;
 }
@@ -11,6 +13,8 @@ interface HeroBannerProps {
 export const HeroBanner: React.FC<HeroBannerProps> = ({
   onExploreClick,
   onMethodologyClick,
+  onOptimizerClick,
+  onClusteringClick,
   verifiedSourcesCount,
   totalKelurahanCount
 }) => {
@@ -37,21 +41,39 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             <strong className="text-slate-900 font-bold">kualitas bukti data (Data Confidence)</strong> untuk mengungkap wilayah mana yang paling rentan — serta di mana ketahanan dapat ditingkatkan secara presisi.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={onExploreClick}
-              className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-[#4A6741] hover:bg-[#3d5635] text-white font-bold text-sm transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-[#4A6741] hover:bg-[#3d5635] text-white font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer"
             >
-              <span>Jelajahi Semarang</span>
+              <span>Jelajahi Peta Semarang</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
+            {onOptimizerClick && (
+              <button
+                onClick={onOptimizerClick}
+                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs sm:text-sm transition-all shadow-xs cursor-pointer border border-stone-800"
+              >
+                <span>⚡ Kalkulator Alokasi Anggaran</span>
+              </button>
+            )}
+
+            {onClusteringClick && (
+              <button
+                onClick={onClusteringClick}
+                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-[#2D4526] font-bold text-xs sm:text-sm transition-all border border-[#C5D6C1] shadow-2xs cursor-pointer"
+              >
+                <span>🌐 Klaster Spasial IPCC</span>
+              </button>
+            )}
+
             <button
               onClick={onMethodologyClick}
-              className="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-white hover:bg-stone-50 text-slate-800 font-semibold text-sm transition-all border border-stone-300 shadow-2xs cursor-pointer"
+              className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-slate-700 font-semibold text-xs sm:text-sm transition-all border border-stone-300 shadow-2xs cursor-pointer"
             >
               <Database className="w-4 h-4 text-[#4A6741]" />
-              <span>Lihat Metodologi Data</span>
+              <span>Inspeksi Rumus &amp; Bukti</span>
             </button>
           </div>
         </div>

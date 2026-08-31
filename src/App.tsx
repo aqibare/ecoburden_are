@@ -29,6 +29,8 @@ import { DataGapIndicator } from './components/DataGapIndicator';
 import { PolicyBriefModal } from './components/PolicyBriefModal';
 import { KelurahanComparisonModal } from './components/KelurahanComparisonModal';
 import { PublicValidationModal } from './components/PublicValidationModal';
+import { BudgetOptimizerPanel } from './components/BudgetOptimizerPanel';
+import { SpatialClusteringPanel } from './components/SpatialClusteringPanel';
 import { MapPin, ShieldAlert, Activity, Database, Sliders, FileText, Info } from 'lucide-react';
 
 export default function App() {
@@ -177,6 +179,8 @@ export default function App() {
             <HeroBanner
               onExploreClick={() => setActiveTab('map')}
               onMethodologyClick={() => setActiveTab('methodology')}
+              onOptimizerClick={() => setActiveTab('optimizer')}
+              onClusteringClick={() => setActiveTab('clustering')}
               verifiedSourcesCount={OFFICIAL_SOURCES.length}
               totalKelurahanCount={kelurahanList.length}
             />
@@ -353,6 +357,33 @@ export default function App() {
                 </button>
               </div>
             </div>
+          </div>
+        )}
+
+        {/* TAB 3: ALGORITHMIC BUDGET & POLICY OPTIMIZER */}
+        {activeTab === 'optimizer' && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+            <BudgetOptimizerPanel
+              kelurahan={selectedKelurahan}
+              allKelurahan={kelurahanList}
+              onSelectKelurahan={setSelectedKelurahanId}
+              onApplyOptimalParams={(params) => setSimulationParams(params)}
+              onNavigateToSimulator={() => setActiveTab('simulator')}
+              onOpenPolicyBrief={() => handleOpenPolicyBrief(null)}
+            />
+          </div>
+        )}
+
+        {/* TAB 4: SPATIAL CLUSTERING (IPCC AR6 4-QUADRANT MATRIX) */}
+        {activeTab === 'clustering' && (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+            <SpatialClusteringPanel
+              kelurahanList={kelurahanList}
+              computedCERIList={computedCERIList}
+              selectedKelurahanId={selectedKelurahanId}
+              onSelectKelurahan={setSelectedKelurahanId}
+              onNavigateToOptimizer={() => setActiveTab('optimizer')}
+            />
           </div>
         )}
 

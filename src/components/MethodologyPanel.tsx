@@ -3,6 +3,8 @@ import { DATA_LINEAGE_STEPS } from '../research/dataLineage';
 import { DATA_AVAILABILITY_MATRIX } from '../research/dataAvailability';
 import { SourceRegistryPanel } from './SourceRegistryPanel';
 import { SensitivityAnalysisView } from './SensitivityAnalysisView';
+import { ScientificFormulaInspector } from './ScientificFormulaInspector';
+import { computeKelurahanCERI } from '../engine/ceri';
 import { KelurahanData } from '../types';
 import { FileText, ArrowRight, ShieldCheck, HelpCircle } from 'lucide-react';
 
@@ -11,11 +13,16 @@ interface MethodologyPanelProps {
 }
 
 export const MethodologyPanel: React.FC<MethodologyPanelProps> = ({ kelurahan }) => {
+  const computedCERI = computeKelurahanCERI(kelurahan);
+
   return (
     <div className="space-y-8 text-slate-800">
+      {/* Interactive Scientific Formula Inspector */}
+      <ScientificFormulaInspector kelurahan={kelurahan} computedCERI={computedCERI} />
+
       {/* Header */}
       <div className="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
-        <h2 className="text-xl font-extrabold text-slate-900 mb-2">Metodologi & Fondasi Data ECOBURDEN</h2>
+        <h2 className="text-xl font-extrabold text-slate-900 mb-2">Metodologi &amp; Fondasi Data ECOBURDEN</h2>
         <p className="text-xs text-stone-600 font-medium leading-relaxed max-w-3xl">
           ECOBURDEN mengimplementasikan pemodelan deterministik yang transparan. Setiap skor berbasis bukti ilmiah dan dapat dilacak jejaknya secara langsung ke sumber pemerintah resmi Kota Semarang (SIGAB, DLH, BPBD, BMKG, Dinkes, BPS).
         </p>

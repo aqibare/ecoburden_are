@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { KelurahanData, ComputedCERI } from '../types';
 import { AIBriefResponse, fetchAIEvidenceBrief } from '../services/geminiService';
 import { OFFICIAL_SOURCES } from '../research/sourceRegistry';
-import { Printer, X, Sparkles, FileText, ShieldCheck, AlertTriangle, CheckCircle2, Download, Building2, Calendar, MapPin, Loader2, ArrowRight } from 'lucide-react';
+import { solveOptimalBudgetAllocation } from '../engine/budgetOptimizer';
+import { Printer, X, Sparkles, FileText, ShieldCheck, AlertTriangle, CheckCircle2, Download, Building2, Calendar, MapPin, Loader2, ArrowRight, DollarSign, Calculator, Clock, Layers } from 'lucide-react';
 
 interface PolicyBriefModalProps {
   isOpen: boolean;
@@ -66,6 +67,11 @@ export const PolicyBriefModal: React.FC<PolicyBriefModalProps> = ({
 
   // Data gap items for this kelurahan
   const dataGapList = kelurahan.dataGaps || [];
+
+  // Calculate prescriptive 10 Billion budget optimization
+  const optimalBudget = useMemo(() => {
+    return solveOptimalBudgetAllocation(kelurahan, 10, 'BALANCED_OPTIMAL');
+  }, [kelurahan]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto print-modal-container">
@@ -527,12 +533,118 @@ export const PolicyBriefModal: React.FC<PolicyBriefModalProps> = ({
             </div>
           </div>
 
-          {/* BAGIAN 4: INVENTARIS & AKSI UNTUK DATA GAP */}
+          {/* BAGIAN 4: REKOMENDASI ALOKASI ANGGARAN OPTIMAL ALGORITMIK */}
+          <div className="space-y-4 font-sans page-break-inside-avoid">
+            <div className="flex items-center space-x-2 border-b border-stone-300 pb-2">
+              <Calculator className="w-5 h-5 text-[#4A6741]" />
+              <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
+                4. Rekomendasi Alokasi Anggaran Optimal Preskriptif (Pagu Rp 10 Miliar)
+              </h3>
+            </div>
+
+            <div className="p-4 rounded-xl bg-stone-50 border border-stone-300 space-y-3 text-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-2">
+                <span className="font-bold text-slate-900">
+                  Target: Optimal Seimbang (Pareto Multi-Objektif)
+                </span>
+                <span className="font-mono font-bold text-[#2D4526] bg-[#E8EFE6] px-2.5 py-0.5 rounded border border-[#C5D6C1]">
+                  Return on Resilience: {optimalBudget.returnOnResilienceScore} Poin / Miliar
+                </span>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="bg-stone-200/70 text-stone-800 font-bold border-b border-stone-300 text-[10px] uppercase">
+                      <th className="p-2 border border-stone-300">Sektor Intervensi</th>
+                      <th className="p-2 border border-stone-300 text-right">Alokasi (Rp)</th>
+                      <th className="p-2 border border-stone-300 text-center">Porsi (%)</th>
+                      <th className="p-2 border border-stone-300">Proyeksi Capaian &amp; Dampak Mikro</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-200 text-[11px]">
+                    {optimalBudget.allocations.map(alloc => (
+                      <tr key={alloc.id}>
+                        <td className="p-2 border border-stone-300 font-bold">{alloc.name}</td>
+                        <td className="p-2 border border-stone-300 text-right font-mono font-bold">
+                          Rp {alloc.allocatedBudgetMiliar} M
+                        </td>
+                        <td className="p-2 border border-stone-300 text-center font-mono">
+                          {alloc.percentageOfTotal}%
+                        </td>
+                        <td className="p-2 border border-stone-300 text-stone-700">
+                          {alloc.marginalGainDescription}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="p-3 bg-white border border-stone-200 rounded-lg text-[11px] text-stone-700">
+                <strong className="text-slate-900 block font-bold">Rasional Komputasi Preskriptif:</strong>
+                <p className="mt-0.5">{optimalBudget.executiveRationale}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* BAGIAN 5: PETA JALAN AKSI TAKTIS 3 TAHUN */}
+          <div className="space-y-4 font-sans page-break-inside-avoid">
+            <div className="flex items-center space-x-2 border-b border-stone-300 pb-2">
+              <Clock className="w-5 h-5 text-[#4A6741]" />
+              <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
+                5. Peta Jalan Aksi Taktis 3 Tahun (3-Year Tactical Action Roadmap)
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              {/* Year 1 */}
+              <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-300 space-y-1.5">
+                <div className="flex items-center space-x-1.5 text-rose-800 font-bold text-[11px] uppercase">
+                  <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+                  <span>Tahun 1: Quick Wins Darurat</span>
+                </div>
+                <ul className="text-[11px] text-stone-700 space-y-1 pl-2 list-disc">
+                  <li>Pengerukan sedimen saluran primer &amp; normalisasi pintu air rob.</li>
+                  <li>Aktivasi unit bank sampah organik percontohan di RW terpadat.</li>
+                  <li>Pelatihan SOP evakuasi mandiri &amp; integrasi radio BPBD.</li>
+                </ul>
+              </div>
+
+              {/* Year 2 */}
+              <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-300 space-y-1.5">
+                <div className="flex items-center space-x-1.5 text-amber-800 font-bold text-[11px] uppercase">
+                  <span className="w-2 h-2 rounded-full bg-amber-600"></span>
+                  <span>Tahun 2: Infrastruktur Resapan &amp; Sirkular</span>
+                </div>
+                <ul className="text-[11px] text-stone-700 space-y-1 pl-2 list-disc">
+                  <li>Pembangunan kolam retensi mikro &amp; penanaman sabuk hijau RTH.</li>
+                  <li>Pengadaan mesin pencacah kompos komunal di TPS3R kelurahan.</li>
+                  <li>Penempatan pos ambulans satelit 112 di titik rawan isolasi.</li>
+                </ul>
+              </div>
+
+              {/* Year 3 */}
+              <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-300 space-y-1.5">
+                <div className="flex items-center space-x-1.5 text-emerald-800 font-bold text-[11px] uppercase">
+                  <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+                  <span>Tahun 3: Institutional Resilience</span>
+                </div>
+                <ul className="text-[11px] text-stone-700 space-y-1 pl-2 list-disc">
+                  <li>Sertifikasi penuh Kelurahan Tangguh Bencana (KTB Madya/Utama).</li>
+                  <li>Komersialisasi pupuk organik kompos mandiri tingkat RW.</li>
+                  <li>Audit tahunan skor CERI &amp; integrasi sensor IoT telemetri.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* BAGIAN 6: INVENTARIS & AKSI UNTUK DATA GAP */}
           <div className="space-y-4 font-sans page-break-inside-avoid">
             <div className="flex items-center space-x-2 border-b border-stone-300 pb-2">
               <AlertTriangle className="w-5 h-5 text-rose-700" />
               <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">
-                4. Matriks &amp; Inventaris DATA GAP (Prinsip Kejujuran Bukti)
+                6. Matriks &amp; Inventaris DATA GAP (Prinsip Kejujuran Bukti)
               </h3>
             </div>
 

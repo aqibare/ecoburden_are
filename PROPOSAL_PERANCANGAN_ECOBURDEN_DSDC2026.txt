@@ -1,0 +1,321 @@
+====================================================================================================
+PROPOSAL PERANCANGAN & PENGEMBANGAN PERANGKAT LUNAK INOVATIF
+KOMPETISI DSDC ANFORCOM 2026
+TEMA: "ENGINEERING THE CIRCULAR CITY: SOFTWARE SOLUTIONS FOR A SUSTAINABLE AND HEALTHY URBAN FUTURE"
+SUBTEMA UTAMA: 2. ECO-HEALTH MONITORING & EARLY WARNING PLATFORMS
+(DIPERKAYA DENGAN SUBTEMA 1: SMART WASTE & RESOURCE CIRCULARITY SYSTEMS)
+====================================================================================================
+
+JUDUL KARYA:
+ECOBURDEN: MICRO-URBAN RESILIENCE DIGITAL TWIN & PRESCRIPTIVE POLICY OPTIMIZATION ENGINE
+BERBASIS FRAMEWORK IPCC AR6, ECO-HEALTH TRANSMISSION, DAN CIRCULAR RESOURCE OFFLOADING
+STUDI KASUS: KOTA SEMARANG (67 KELURAHAN PESISIR & HINTERLAND)
+
+====================================================================================================
+DAFTAR ISI PROPOSAL:
+1. EXECUTIVE SUMMARY (RINGKASAN EKSEKUTIF)
+2. LATAR BELAKANG & ANALISIS PERMASALAHAN URBAN
+3. KAJIAN TEORETIS & KERANGKA KEILMUAN (SCIENTIFIC FOUNDATION)
+4. TUJUAN, SASARAN, & KONTRIBUSI STRATEGIS
+5. ARSITEKTUR SISTEM & DESAIN TEKNOLOGI
+6. MODUL & FITUR UTAMA SISTEM (CORE INNOVATIONS)
+7. METODOLOGI PERHITUNGAN & FORMULA DETERMINISTIK (MATHEMATICAL AUDIT TRAIL)
+8. ANALISIS DAMPAK: ECO-HEALTH & CIRCULAR ECONOMY ROI
+9. RENCANA IMPLEMENTASI, ROADMAP 3 TAHUN, & SKALABILITAS
+10. KESIMPULAN & STATEMENT KEUNGGULAN KOMPETITIF
+====================================================================================================
+
+----------------------------------------------------------------------------------------------------
+BAB 1: EXECUTIVE SUMMARY (RINGKASAN EKSEKUTIF)
+----------------------------------------------------------------------------------------------------
+Kota-kota pesisir di negara berkembang, khususnya Kota Semarang, menghadapi krisis lingkungan ganda 
+(dual environmental burden): ancaman bahaya bio-fisik akibat perubahan iklim (penurunan muka tanah 
+10-15 cm/tahun, banjir rob pasang surut air laut, dan cuaca ekstrem) yang beririsan langsung dengan 
+tekanan limbah domestik (kelebihan beban TPA Jatibarang 1.200 ton/hari) serta polusi partikulat udara 
+(ISPU). Akumulasi ini bermuara pada kerentanan kesehatan masyarakat berupa lonjakan tajam kasus 
+Infeksi Saluran Pernapasan Akut (ISPA) dan Demam Berdarah Dengue (DBD/DHF), terutama di kawasan permukiman 
+padat pesisir.
+
+Sayangnya, sebagian besar perangkat lunak kota cerdas (smart city) saat ini hanya berhenti sebagai 
+"dashboard statistik deskriptif pasif"—menampilkan angka dan grafik tanpa memberikan kemampuan 
+pemodelan kausalitas atau panduan preskriptif dalam pengambilan keputusan alokasi anggaran (budget allocation).
+
+ECOBURDEN hadir sebagai terobosan paradigma dari *Descriptive Reporting* menuju *Prescriptive Spatial 
+Decision Support System*. Mengadopsi standar internasional IPCC AR6 Vulnerability Framework, platform ini 
+mengintegrasikan data multi-sektoral dari 6 sumber resmi Pemerintah Kota Semarang (SIGAB, DLH, BPBD, BMKG, 
+Dinas Kesehatan, dan BPS) ke dalam 67 profil kelurahan. 
+
+ECOBURDEN memperkenalkan 4 keunggulan distingtif:
+1. CERI (Climate-Environment Resilience Index): Indeks komposit deterministik yang menyeimbangkan Indeks 
+   Tekanan Lingkungan (EPI) dan Indeks Kapasitas Pemulihan (RCI) dengan penalti integritas data (Data Gap Penalty).
+2. Algorithmic Policy & Budget Optimizer: Mesin optimasi berbasis riset operasional yang membagi pagu 
+   anggaran (Rp 1 - 50 Miliar) ke intervensi multi-sektoral untuk memaksimalkan Return on Resilience (RoR).
+3. IPCC AR6 4-Quadrant Spatial Clustering: Pengelompokan 67 kelurahan secara spasial ke dalam 4 zona 
+   kerentanan (Krisis Akut, Rentan Teradaptasi, Stabil Mandiri, dan Bahaya Laten).
+4. One-Click Executive Policy Brief Generator: Generator nota dinas kebijakan siap cetak untuk pimpinan 
+   daerah (Bappeda, DLH, BPBD, Dinkes) yang memuat peta jalan taktis 3 tahun dan audit trail data.
+
+----------------------------------------------------------------------------------------------------
+BAB 2: LATAR BELAKANG & ANALISIS PERMASALAHAN URBAN
+----------------------------------------------------------------------------------------------------
+2.1 Konteks Spasial & Ekologis Kota Semarang
+Kota Semarang memiliki tipologi geomorfologi yang unik: wilayah pesisir utara dengan elevasi rendah 
+(0-5 mdpl) yang mengalami subsidensi tanah parah dan banjir rob harian, berbatasan dengan zona perbukitan 
+selatan (hinterland) yang rawan longsor namun menjadi tangkapan air utama. 
+
+2.2 Masalah 1: Fragmentasi Data Lintas Sektor (Siloed Data)
+Setiap Organisasi Perangkat Daerah (OPD) mengelola datanya secara terisolasi:
+- Data tinggi genangan rob berada di Dinas Pekerjaan Umum & SIGAB BPBD.
+- Data timbulan sampah dan status TPS3R berada di Dinas Lingkungan Hidup (DLH).
+- Data insiden ISPA, pneumonia balita, dan DHF berada di Dinas Kesehatan (Dinkes).
+- Data kualitas udara harian dan curah hujan berada di BMKG & DLH.
+Ketiadaan platform terintegrasi membuat pemerintah daerah kesulitan melihat korelasi sistemik bahwa genangan 
+rob tercemar sampah domestik di Semarang Utara adalah pemicu primer lonjakan insiden penyakit saluran napas 
+dan vektor DBD.
+
+2.3 Masalah 2: Kegagalan Alokasi Anggaran Berbasis Bukti (Subjective Budgeting)
+Alokasi anggaran fisik sering kali didasarkan pada kompromi politis dan usulan musrenbang tanpa simulasi 
+analisis biaya-manfaat (Cost-Benefit Analysis) yang objektif. Pemerintah daerah tidak memiliki simulator 
+untuk menjawab pertanyaan mendasar: "Jika dialokasikan Rp 10 Miliar untuk Kelurahan Bandarharjo, apakah 
+lebih efektif membangun polder pompa, meremajakan bank sampah organik, atau menambah pos ambulans 112?"
+
+2.4 Masalah 3: Jebakan "Data Gap Illusion"
+Banyak sistem perkotaan mengabaikan ketiadaan data di tingkat mikro kelurahan, lalu mengisi kekosongan 
+tersebut dengan angka rata-rata kota (imputasi palsu). Hal ini berbahaya karena menutupi ketiadaan sensor 
+di wilayah miskin kota. ECOBURDEN menegakkan prinsip kejujuran bukti ilmiah (Data Provenance & Data Gap Audit).
+
+----------------------------------------------------------------------------------------------------
+BAB 3: KAJIAN TEORETIS & KERANGKA KEILMUAN (SCIENTIFIC FOUNDATION)
+----------------------------------------------------------------------------------------------------
+3.1 Kerangka Kerentanan Iklim IPCC AR6 (Intergovernmental Panel on Climate Change)
+Berdasarkan Laporan IPCC AR6 Working Group II (Impacts, Adaptation and Vulnerability), kerentanan 
+suatu sistem didefinisikan sebagai fungsi dari bahaya, keterpaparan, dan kapasitas adaptif:
+   
+   Vulnerability = (Hazard x Exposure) / Adaptive Capacity
+
+Dalam arsitektur ECOBURDEN:
+- Hazard & Exposure dimodelkan sebagai Environmental Pressure Index (EPI).
+- Adaptive Capacity dimodelkan sebagai Recovery Capacity Index (RCI).
+
+3.2 Model Epidemiologis Dosis-Respon Eco-Health
+Kondisi lingkungan mikro secara langsung mempengaruhi angka kesakitan (morbidity). Polusi udara 
+partikulat (PM2.5 / PM10) menurunkan imunitas silia saluran pernapasan, sementara genangan rob yang 
+bercampur dengan sampah organik yang membusuk menghasilkan aerosol bakteri dan gas amonia/metana, 
+memicu inflamasi pernapasan (ISPA). Hubungan ini dimodelkan sebagai fungsi dosis-respon transfer:
+   
+   Risk_ISPA = f(FloodRob, AirQuality_ISPU, WastePollution, GreenSpace_RTH)
+
+3.3 Teori Ekonomi Sirkular & Offloading Daya Dukung TPA
+Sirkularitas material bukan sekadar isu estetika lingkungan, melainkan instrumen penurun beban infrastruktur. 
+Dengan asumsi laju timbulan sampah Semarang sebesar 0,7 kg/jiwa/hari dengan komposisi 60% sampah organik, 
+penguatan Bank Sampah dan komposter komunal tingkat RW mereduksi beban pembuangan ke TPA Jatibarang secara 
+kuantitatif sekaligus menghasilkan valuasi ekonomi pupuk organik kompos (Rp 1.500/kg).
+
+----------------------------------------------------------------------------------------------------
+BAB 4: TUJUAN, SASARAN, & KONTRIBUSI STRATEGIS
+----------------------------------------------------------------------------------------------------
+4.1 Tujuan Pengembangan:
+1. Membangun platform komputasi ketahanan mikro (Digital Twin 67 Kelurahan) berbasis bukti multi-sektoral.
+2. Menyediakan algoritma preskriptif pemilah alokasi anggaran intervensi lingkungan untuk memaksimalkan 
+   penurunan risiko kesehatan dan reduksi sampah TPA.
+3. Menyajikan transparansi formula matematis secara interaktif yang dapat diaudit oleh akademisi, 
+   dewan juri, dan pembuat kebijakan.
+4. Menghasilkan dokumen kebijakan operasional (Executive Policy Brief) dalam 1-klik untuk percepatan 
+   koordinasi lintas OPD.
+
+4.2 Sasaran Pengguna (Target Stakeholders):
+- Bappeda Kota Semarang: Perencanaan APBD dan penetapan prioritas RKPD/RPJMD.
+- Dinas Lingkungan Hidup (DLH): Optimalisasi rute truk sampah, TPS3R, dan pemantauan ISPU.
+- Dinas Kesehatan (Dinkes): Penempatan posko medis darurat dan mitigasi wabah ISPA/DBD di musim rob.
+- BPBD Kota Semarang: Penilaian ketangguhan kelurahan (KTB) dan manajemen kontinjensi bencana.
+- Akademisi & Peneliti: Akses terhadap dataset terverifikasi dan matriks korelasi lingkungan.
+- Komunitas & Warga: Transparansi data publik dan sarana validasi partisipatif lapangan.
+
+----------------------------------------------------------------------------------------------------
+BAB 5: ARSITEKTUR SISTEM & DESAIN TEKNOLOGI
+----------------------------------------------------------------------------------------------------
+5.1 Tech Stack Modern & High-Performance:
+- Frontend Framework: React 18+ dengan TypeScript (Strict Type Checking) untuk integritas data tinggi.
+- Bundler & Build Tool: Vite (High-speed HMR & Optimized Production Bundling).
+- Styling & UI Design System: Tailwind CSS dengan palet warna "Warm Natural Earth & High-Contrast Precision" 
+  yang memenuhi standar aksesibilitas WCAG AA (Anti-Slop Clean Design).
+- Spatial Mapping Engine: Leaflet.js & OpenStreetMap Tiles dengan custom SVG Marker Clustering, polygon 
+  choropleth mikro kelurahan, dan dynamic resilience gradient.
+- Data Visualization & Analytics: Recharts & SVG Coordinate Mapping untuk scatter plot 2D 4-Kuadran IPCC, 
+  radar chart multi-aksis, dan bar chart perbandingan kelurahan.
+- AI Decision Brief Service: Google GenAI SDK (Interactions API / Gemini 2.5 Flash) dengan server-side 
+  reverse proxy Express.js untuk keamanan API key.
+- Server Runtime: Node.js dengan Express.js + Vite Middleware Mode.
+
+5.2 Diagram Aliran Data (Data Flow Architecture):
+[Sumber Data Resmi Pemkot (DLH, BPBD, Dinkes, BPS, BMKG, SIGAB)]
+                            │
+                            ▼
+     [Database Spasial 67 Kelurahan Kota Semarang]
+                            │
+                            ▼
+     [Engine Komputasi Deterministik (ceri.ts)]
+       ├── Normalisasi Min-Max Skala [0-100]
+       ├── Analytic Hierarchy Process (AHP) Weighting
+       └── Data Gap Penalty Calculation
+                            │
+            ┌───────────────┴───────────────┐
+            ▼                               ▼
+[Spatial Clustering IPCC Engine]   [Algorithmic Budget Optimizer]
+(Kuadran 2D: EPI vs RCI)          (Marginal Resilience Optimization)
+            │                               │
+            └───────────────┬───────────────┘
+                            ▼
+[Presentation Layer: Leaflet Map, Scatter Recharts, Formula Inspector, & Policy Brief PDF/Print]
+
+----------------------------------------------------------------------------------------------------
+BAB 6: MODUL & FITUR UTAMA SISTEM (CORE INNOVATIONS)
+----------------------------------------------------------------------------------------------------
+6.1 Modul 1: Interactive Resilience Map (Peta Spasial Choropleth 67 Kelurahan)
+- Visualisasi spasial interaktif seluruh wilayah administratif Kota Semarang.
+- Pewarnaan berbasis skor CERI dinamis (Hijau Resilien, Kuning Waspada, Merah Kritis).
+- Pop-up cerdas yang menampilkan ringkasan demografi, skor EPI/RCI, status kesenjangan resiliensi, 
+  dan tingkat kepercayaan data (Data Confidence Rating).
+
+6.2 Modul 2: Algorithmic Policy & Budget Optimizer (Prescriptive Engine)
+- Menjawab kelemahan dashboard konvensional dengan menyediakan komputasi preskriptif.
+- Pengguna dapat menggeser pagu anggaran (Rp 1 M - Rp 50 M) dan memilih 1 dari 4 sasaran kebijakan:
+  a. Optimal Seimbang (Pareto Multi-Objektif)
+  b. Maksimalisasi Skor CERI (Overall Resilience)
+  c. Prioritas Proteksi Eco-Health & Reduksi Kasus ISPA/DBD
+  d. Prioritas Daur Ulang & Reduksi TPA Jatibarang
+- Menghasilkan rincian anggaran per program intervensi (Normalisasi Drainase/Polder, Revitalisasi Bank 
+  Sampah RW, Ruang Terbuka Hijau, Pelatihan KTB, Peningkatan Pos Kesehatan 112, dan Filter Polusi).
+- Menyediakan metrik RoR (Return on Resilience) = Poin CERI yang diperoleh per Rp 1 Miliar investasi.
+- Tombol satu-klik "Terapkan ke Simulator" untuk sinkronisasi instan ke live engine.
+
+6.3 Modul 3: Spatial Vulnerability Clustering (IPCC AR6 4-Quadrant Matrix)
+- Scatter plot 2 dimensi (Sumbu X: Indeks Tekanan EPI [0-100], Sumbu Y: Indeks Pemulihan RCI [0-100]).
+- Memetakan 67 kelurahan ke dalam 4 kuadran ilmiah:
+  * Kuadran 1 - Krisis Akut (High EPI, Low RCI): Wilayah bahaya rob/sampah tinggi tanpa proteksi faskes memadai.
+  * Kuadran 2 - Rentan Teradaptasi (High EPI, High RCI): Wilayah bahaya tinggi namun memiliki modal pompa/KTB aktif.
+  * Kuadran 3 - Stabil Mandiri (Low EPI, High RCI): Wilayah bertekanan rendah dan kapasitas modal sosial kuat.
+  * Kuadran 4 - Bahaya Laten (Low EPI, Low RCI): Wilayah ancaman bencana rendah namun fasilitas kesehatan rentan.
+- Dilengkapi filter kuadran instan, kalkulasi total populasi terdampak per klaster, dan pencarian cepat.
+
+6.4 Modul 4: Scientific Formula Inspector & Interactive Sandbox
+- Panel transparansi metodologi yang membongkar seluruh logika matematika sistem:
+  * Tab 1: Step-by-Step Live Audit Trace (Audit jejak normalisasi kelurahan aktif).
+  * Tab 2: Dokumentasi Persamaan Formal IPCC AR6 & Normalisasi Komposit CERI.
+  * Tab 3: Model Dosis-Respon Epidemiologis Eco-Health (ISPA/DBD).
+  * Tab 4: Formulasi Valuasi Ekonomi Sirkular & Reduksi TPA Jatibarang.
+- Live Interactive Sandbox: Memungkinkan juri/penguji menggeser nilai variabel uji coba secara langsung 
+  dan melihat reaksi kalkulasi deterministik secara instan.
+
+6.5 Modul 5: Dynamic Intervention Simulator (What-If Analysis)
+- Sandbox intervensi multi-tuas kebijakan:
+  * Tuas 1: Mitigasi Banjir Rob & Drainase (0 - 50%)
+  * Tuas 2: Infrastruktur Hijau & RTH (0 - 50%)
+  * Tuas 3: Pengurangan Emisi Udara (0 - 50%)
+  * Tuas 4: Penguatan Kesiapsiagaan KTB (0 - 50%)
+  * Tuas 5: Perluasan Akses Layanan Kesehatan/112 (0 - 50%)
+  * Tuas 6: Penguatan Daur Ulang Bank Sampah (0 - 50%)
+- Menampilkan grafik radar perbandingan Before vs After secara real-time.
+
+6.6 Modul 6: Executive Policy Brief Generator (Siap Cetak / Unduh)
+- Dokumen kebijakan formal yang terstruktur rapi:
+  1. Identitas Wilayah & Metadata Evaluasi
+  2. Diagnosis Kerentanan & Kesenjangan Resiliensi (Resilience Gap)
+  3. Matriks Bukti Multi-Sektor (Fisik, Ekologis, Kesehatan, Sosial)
+  4. Rekomendasi Alokasi Anggaran Preskriptif (Pagu Rp 10 Miliar)
+  5. Peta Jalan Aksi Taktis 3 Tahun (Tahun 1: Quick Wins, Tahun 2: Infrastruktur, Tahun 3: Institusionalisasi)
+  6. Matriks Inventaris Data Gap & Lembar Pengesahan Pejabat Pembina (Bappeda & DLH).
+
+----------------------------------------------------------------------------------------------------
+BAB 7: METODOLOGI PERHITUNGAN & FORMULA DETERMINISTIK (MATHEMATICAL AUDIT TRAIL)
+----------------------------------------------------------------------------------------------------
+7.1 Tahap 1: Normalisasi Min-Max Variabel Mentah
+Seluruh indikator mentah diskalakan ke rentang homogen [0, 100]:
+- Untuk indikator bernilai positif terhadap risiko (makin tinggi makin buruk, misal: banjir rob, sampah):
+    Normalized_Value = (Raw_Value / Threshold_Max) x 100
+    * Ambang Banjir Rob: 60 cm
+    * Ambang Sampah: Indeks 100
+    * Ambang Polusi Udara ISPU: 150
+- Untuk indikator bernilai negatif terhadap kapasitas (makin dekat faskes makin baik):
+    Normalized_HealthAccess = (1 - (Healthcare_Radius_km / 8.0 km)) x 100
+
+7.2 Tahap 2: Pembobotan Indeks Tekanan Lingkungan (EPI)
+    EPI = (0.35 x Norm_FloodRob) + (0.20 x Norm_ExtremeRain) + (0.20 x Norm_ISPU) 
+        + (0.15 x Norm_WastePollution) + (0.10 x Norm_PopDensity)
+
+7.3 Tahap 3: Pembobotan Indeks Kapasitas Pemulihan (RCI)
+    RCI = (0.30 x Norm_HealthAccess) + (0.25 x Norm_KTB) + (0.20 x Norm_112Ambulance) 
+        + (0.15 x Norm_GreenSpace) + (0.10 x Norm_DrainageCondition)
+
+7.4 Tahap 4: Pembobotan Komposit CERI & Penalti Data Gap
+    CERI = 0.55 x (100 - EPI) + 0.45 x RCI - Penalty(DataGap)
+    * Dimana Penalty(DataGap) bernilai 5.0 poin per indikator yang belum terverifikasi lapangan.
+    * Klasifikasi Skor:
+      - Skor >= 70 : Zona Tangguh & Resilien (Hijau)
+      - Skor 50-69 : Zona Sedang / Perlu Penguatan (Kuning)
+      - Skor < 50  : Zona Kritis Akut & Rawan (Merah)
+
+7.5 Tahap 5: Formulasi Kesenjangan Resiliensi (Resilience Gap)
+    Resilience_Gap = EPI - RCI
+    * Jika Gap > 0, tekanan lingkungan melampaui kapasitas adaptif, menandakan defisit resiliensi.
+
+----------------------------------------------------------------------------------------------------
+BAB 8: ANALISIS DAMPAK: ECO-HEALTH & CIRCULAR ECONOMY ROI
+----------------------------------------------------------------------------------------------------
+8.1 Proyeksi Penurunan Risiko Kesehatan (Eco-Health ROI)
+Melalui intervensi drainase polder rob dan reduksi polutan sampah:
+- Penurunan risiko ISPA terhitung: 
+    ΔISPA = (0.30 x Boost_Flood) + (0.25 x Boost_Air) + (0.20 x Boost_Green) + (0.15 x Boost_Waste)
+- Di kelurahan dengan risiko tinggi (seperti Bandarharjo atau Tanjung Mas), intervensi optimal mampu 
+  menurunkan insiden ISPA hingga 35-45% dalam proyeksi 24 bulan, menghemat biaya pengobatan BPJS Kesehatan 
+  warga hingga ratusan juta rupiah per kelurahan.
+
+8.2 Proyeksi Valuasi Ekonomi Sirkular & Offloading TPA Jatibarang
+- Reduksi Beban TPA (Ton/Bulan):
+    TPA_Offload = Populasi x (0.7 kg/hari) x 30 hari x (Tingkat Daur Ulang %)
+- Nilai Ekonomi Komposting:
+    Nilai_Kompos_Rp = TPA_Offload x 0.40 (fraksi organik terolah) x Rp 1.500/kg
+- Hasil: Untuk kelurahan berpenduduk 15.000 jiwa dengan tingkat sirkularitas 25%, teralihkan 78,7 ton sampah 
+  organik per bulan dari TPA Jatibarang, menghasilkan sirkulasi ekonomi mikro Rp 47,2 Juta/bulan bagi pengurus 
+  Bank Sampah RW setempat.
+
+----------------------------------------------------------------------------------------------------
+BAB 9: RENCANA IMPLEMENTASI, ROADMAP 3 TAHUN, & SKALABILITAS
+----------------------------------------------------------------------------------------------------
+9.1 Rencana Aksi Taktis 3 Tahun (Three-Year Tactical Implementation):
+- TAHUN 1 (Fase Quick Wins & Data Verification):
+  1. Integrasi API dinamis sensor stasiun hidrologi BPBD/SIGAB & stasiun pemantau kualitas udara DLH.
+  2. Audit lapangan (Ground-Truthing) untuk menutup 100% Data Gap di 67 kelurahan.
+  3. Piloting aktivasi Bank Sampah Organik di 5 kelurahan Kuadran Krisis Akut.
+  4. Penyusunan SOP pemanfaatan Policy Brief ECOBURDEN dalam Musrenbangda Kota Semarang.
+
+- TAHUN 2 (Fase Scale-Up & Community Participatory):
+  1. Peluncuran modul citizen science bagi warga untuk melaporkan genangan rob dan TPS liar via mobile web.
+  2. Implementasi rekomendasi Budget Optimizer pada penganggaran DAK Fisik & APBD Kota Semarang.
+  3. Pembangunan fasilitas komposter komunal skala kelurahan berbasis hasil komputasi offloading TPA.
+
+- TAHUN 3 (Fase Institutional Resilience & Regional Expansion):
+  1. Adopsi ECOBURDEN sebagai platform resmi Satu Data Lingkungan & Ketahanan Bencana Kota Semarang.
+  2. Ekspansi cakupan sistem ke wilayah aglomerasi Kedungsepur (Kendal, Demak, Ungaran, Salatiga, Purwodadi) 
+     yang memiliki keterkaitan DAS (Daerah Aliran Sungai) dan pesisir serupa.
+
+----------------------------------------------------------------------------------------------------
+BAB 10: KESIMPULAN & STATEMENT KEUNGGULAN KOMPETITIF
+----------------------------------------------------------------------------------------------------
+ECOBURDEN bukan sekadar prototipe antarmuka visual, melainkan sebuah **Engine Transformasi Tata Kelola 
+Perkotaan** yang menggabungkan:
+1. Ketelitian Sains (Rigorous Science): Berakar pada standar IPCC AR6 dan pemodelan epidemiologis dosis-respon.
+2. Kecerdasan Preskriptif (Prescriptive Intelligence): Mampu menjawab persoalan alokasi anggaran secara 
+   algoritmik (bukan sekadar visualisasi pasif).
+3. Integritas Data (Scientific Integrity): Menampilkan Data Gap secara jujur dan transparan tanpa manipulasi data.
+4. Desain Berkelas Dunia (World-Class Craftsmanship): Mengikuti kaidah anti-slop visual, tipografi elegan, 
+   kinerja komputasi cepat, dan integrasi mulus.
+
+Dengan platform ECOBURDEN, Kota Semarang memiliki kompas ilmiah yang kokoh untuk mengarungi tantangan 
+perubahan iklim, mewujudkan pengelolaan sampah sirkular, dan melindungi kesehatan generasi masa depan menuju 
+visi "Semarang Kota Tangguh, Sehat, dan Berkelanjutan 2030".
+
+====================================================================================================
+DOKUMEN INI DISUSUN SEBAGAI LAMPIRAN PROPOSAL TEKNIS RESMI TIM PENGEMBANG ECOBURDEN
+DSDC ANFORCOM 2026 - NATIONAL SOFTWARE DEVELOPMENT COMPETITION
+====================================================================================================

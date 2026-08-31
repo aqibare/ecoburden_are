@@ -18,7 +18,9 @@ import {
   Menu,
   X,
   Layers,
-  Sparkles
+  Sparkles,
+  Calculator,
+  Grid
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -68,12 +70,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { id: 'overview', label: 'Ringkasan', icon: Activity },
     { id: 'map', label: 'Peta Ketahanan', icon: MapPin },
+    { id: 'optimizer', label: 'Optimasi Anggaran', icon: Calculator },
+    { id: 'clustering', label: 'Klaster Spasial (IPCC)', icon: Grid },
+    { id: 'simulator', label: 'Simulator Intervensi', icon: Sliders },
     { id: 'pressure', label: 'Tekanan (EPI)', icon: ShieldAlert },
     { id: 'recovery', label: 'Pemulihan (RCI)', icon: Activity },
     { id: 'evidence', label: 'Bukti & Data Gap', icon: Database },
-    { id: 'simulator', label: 'Simulator Intervensi', icon: Sliders },
     { id: 'aibrief', label: 'AI Decision Brief', icon: FileText },
-    { id: 'methodology', label: 'Metodologi & Sumber', icon: Info },
+    { id: 'methodology', label: 'Inspeksi Rumus & Metodologi', icon: Info },
   ];
 
   return (
